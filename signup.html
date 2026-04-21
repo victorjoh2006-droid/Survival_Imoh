@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival IMOH - Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --red: #ff2e2e;
+            --bg: #000;
+            --card: #111;
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: var(--card);
+            border: 1px solid var(--red);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 11px;
+            color: #888;
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            box-sizing: border-box;
+        }
+
+            input:focus {
+                border-color: var(--red);
+                outline: none;
+            }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--red);
+            border: none;
+            color: white;
+            padding: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+
+            .footer-link a {
+                color: var(--red);
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container">
+        <h2>Join the Fight</h2>
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div>
+                <div class="form-group" >
+                    <label>Password</label>
+                    <input type="password" id="pass" required>
+                </div>
+                <div class="form-group" >
+                    <label>Confirm</label>
+                    <input type="password" id="confirm" required>
+                </div>
+            </div>
+
+            <p style="color:var(--red); font-size:11px; font-weight:bold; text-transform:uppercase;">Payout Info</p>
+
+            <div class="form-group">
+                <label>Bank Name</label>
+                <input type="text" id="bankName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Account Number</label>
+                <input type="number" id="accNumber" required>
+            </div>
+            <div class="form-group">
+                <label>Account Name</label>
+                <input type="text" id="accNumber" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <div class="footer-link">
+            Already a commando? <a href="login.html">Sign In</a><br><br>
+            <a href="index.html" style="color:#444">← Return to Base</a>
+        </div>
+    </div>
+
+    <script>
+        function handleSignup(e) {
+            e.preventDefault();
+            const p1 = document.getElementById('pass').value;
+            const p2 = document.getElementById('confirm').value;
+
+            if (p1 !== p2) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Save to LocalStorage for Admin Panel access
+            const newUser = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                accNumber: document.getElementById('accNumber').value,
+                proof: null
+            };
+
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            alert("Account Created Successfully!");
+            window.location.href = "dashboard.html";
+        }
+    </script>
+</body>
+</html>
